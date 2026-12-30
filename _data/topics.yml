@@ -1,0 +1,30 @@
+논문-리뷰:
+  slug: paper-reviews
+  label: Paper Reviews
+인공지능-분야-공부:
+  slug: ai
+  label: Artificial Intelligence
+딥러닝-기초:
+  slug: deep-learning
+  label: Deep Learning Basics
+신호-처리-이론:
+  slug: signal-processing
+  label: Signal Processing
+정보이론:
+  slug: information-theory
+  label: Information Theory
+자료 구조:
+  slug: data-structures
+  label: Data Structures
+Python:
+  slug: python
+  label: Python
+C:
+  slug: c
+  label: C
+Flutter:
+  slug: flutter
+  label: Flutter
+Etc:
+  slug: etc
+  label: Miscellaneous

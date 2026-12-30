@@ -38,7 +38,7 @@
     </div>
 
     <div class="site-signature">
-      <p class="rss-subscribe text"><strong>Subscribe <a href="{{ "/feed.xml" | prepend: site.baseurl }}">via RSS</a></strong></p>
+      <p class="rss-subscribe text"><strong>Subscribe <a href="{{ blog_root | append: "/feed.xml" | relative_url }}">via RSS</a></strong></p>
       <p class="text">{{ site.description }}</p>
     </div>
 
@@ -56,7 +56,7 @@
 <script type="text/javascript">
 $(document).ready(function() {
   // Default syntax highlighting
-  hljs.initHighlightingOnLoad();
+  if (window.hljs) hljs.initHighlightingOnLoad();
 
   // Header
   var menuToggle = $('#js-mobile-menu').unbind();

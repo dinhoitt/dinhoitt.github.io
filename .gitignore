@@ -6,6 +6,7 @@
 # Sass garbage
 .sass-cache
 _site
+_work/
 
 # Bundler
 .bundle/

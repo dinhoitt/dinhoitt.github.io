@@ -1,0 +1,34 @@
+{%- comment -%}Match on source filenames, independent of UTC publication dates and translated slugs.{%- endcomment -%}
+{%- assign blog_root = '' -%}
+{%- assign ko_url = nil -%}
+{%- assign en_url = nil -%}
+{%- if page.lang == 'en' -%}
+  {%- assign blog_root = '/en' -%}
+  {%- assign en_url = page.url -%}
+  {%- assign ko_url = page.other_url -%}
+  {%- if page.layout == 'post' and page.translation_key -%}
+    {%- for original in site.posts -%}
+      {%- assign key = original.path | split: '/' | last | slice: 0, 10 -%}
+      {%- assign key = original.translation_key | default: key -%}
+      {%- if key == page.translation_key -%}
+        {%- assign ko_url = original.url -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign ko_url = page.url -%}
+  {%- if paginator.page > 1 -%}
+    {%- assign candidate = '/en' | append: page.url -%}
+    {%- assign counterpart = site.html_pages | where: 'url', candidate | first -%}
+    {%- assign en_url = counterpart.url -%}
+  {%- else -%}
+    {%- assign en_url = page.other_url -%}
+  {%- endif -%}
+  {%- if page.layout == 'post' -%}
+    {%- assign key = page.path | split: '/' | last | slice: 0, 10 -%}
+    {%- assign key = page.translation_key | default: key -%}
+    {%- assign translation = site.english | where: 'translation_key', key | first -%}
+    {%- assign en_url = translation.url -%}
+  {%- endif -%}
+{%- endif -%}

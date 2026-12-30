@@ -1,24 +1,29 @@
-<!-- Pagination links -->
-{% if paginator.total_pages > 1 %}
+{% assign blog_root = '' %}
+{% if page.lang == 'en' %}{% assign blog_root = '/en' %}{% endif %}
+{% if pages > 1 %}
+{% assign previous = current | minus: 1 %}
+{% assign next = current | plus: 1 %}
+{% assign first_url = blog_root | append: '/' | relative_url %}
+{% assign pattern = blog_root | append: site.paginate_path | relative_url %}
 <div class="pagination">
-  {% if paginator.previous_page %}
-    <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&laquo; Prev</a>
+  {% if current > 1 %}
+    <a href="{% if previous == 1 %}{{ first_url }}{% else %}{{ pattern | replace: ':num', previous }}{% endif %}">&laquo; Prev</a>
   {% else %}
     <span>&laquo; Prev</span>
   {% endif %}
 
-  {% for page in (1..paginator.total_pages) %}
-    {% if page == paginator.page %}
-      <em>{{ page }}</em>
-    {% elsif page == 1 %}
-      <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">{{ page }}</a>
+  {% for number in (1..pages) %}
+    {% if number == current %}
+      <em>{{ number }}</em>
+    {% elsif number == 1 %}
+      <a href="{{ first_url }}">{{ number }}</a>
     {% else %}
-      <a href="{{ site.paginate_path | prepend: site.baseurl | replace: '//', '/' | replace: ':num', page }}">{{ page }}</a>
+      <a href="{{ pattern | replace: ':num', number }}">{{ number }}</a>
     {% endif %}
   {% endfor %}
 
-  {% if paginator.next_page %}
-    <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Next &raquo;</a>
+  {% if current < pages %}
+    <a href="{{ pattern | replace: ':num', next }}">Next &raquo;</a>
   {% else %}
     <span>Next &raquo;</span>
   {% endif %}

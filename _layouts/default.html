@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ page.lang | default: site.lang }}">
+  {% include languages.html %}
 
   {% include head.html %}
 
-  <body>
+  <body class="layout-{{ page.layout }}">
 
     {% include header.html %}
 

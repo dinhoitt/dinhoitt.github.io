@@ -1,0 +1,8 @@
+{% if include.article.categories.size > 0 %}in {% endif %}{% for category in include.article.categories %}
+  {% assign topic = site.data.topics[category] %}
+  {% if page.lang == 'en' %}
+    <a href="{{ '/en/category/' | append: topic.slug | append: '/' | relative_url }}">{{ topic.label }}</a>
+  {% else %}
+    <a href="{{ '/category/' | append: category | append: '/' | relative_url }}">{{ category }}</a>
+  {%- endif %}{% unless forloop.last %}, {% endunless %}
+{% endfor %}

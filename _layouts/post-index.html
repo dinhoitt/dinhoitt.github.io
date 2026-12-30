@@ -1,0 +1,36 @@
+---
+layout: page
+---
+{% for category in site.categories %}
+  {% assign key = category[0] %}
+  {% if page.lang == 'en' %}
+    {% assign topic = site.data.topics[key] %}
+    {% assign id = topic.slug %}
+    {% assign label = topic.label %}
+  {% else %}
+    {% assign id = key %}
+    {% assign label = key | capitalize %}
+  {% endif %}
+  <h2 class="category-name" id="{{ id }}" role="button" tabindex="0" aria-expanded="true" style="cursor:pointer;">{{ label }}</h2>
+  {% include article-list.html category=key %}
+  {% unless forloop.last %}<hr>{% endunless %}
+{% endfor %}
+<br>
+
+<script>
+document.querySelectorAll('.category-name').forEach(function (heading) {
+  var list = heading.nextElementSibling;
+  function toggle() {
+    list.hidden = !list.hidden;
+    heading.setAttribute('aria-expanded', String(!list.hidden));
+  }
+  if (decodeURIComponent(location.hash.slice(1)) !== heading.id) toggle();
+  heading.addEventListener('click', toggle);
+  heading.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      toggle();
+    }
+  });
+});
+</script>
