@@ -1,3 +1,5 @@
+# Match GitHub Pages' UTC dates in local permalinks, including on Windows.
+ENV['TZ'] = 'UTC'
 source 'https://rubygems.org'
 gem "jekyll", "~> 3.10.0"
 gem 'jekyll-archives'

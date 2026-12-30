@@ -1,0 +1,12 @@
+// Keep wide examples inside the original post column on smaller screens.
+.page-content {
+  .post-content, .post-list, .post-header { overflow-wrap: anywhere; }
+  .post-content pre, .MathJax_Display, .MJXc-display {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .post-content iframe, .post-content video { max-width: 100%; }
+  @media (max-width: 760px) {
+    .post-content table { display: block; overflow-x: auto; }
+  }
+}

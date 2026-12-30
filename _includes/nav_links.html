@@ -1,5 +1,10 @@
-{% for page in site.pages %}
-	{% if page.title and page.main_nav == true %}
-	<li class="nav-link"><a href="{{ page.url | prepend: site.baseurl }}">{{ page.title }}</a>
-	{% endif %}
-{% endfor %}
+<li class="nav-link"><a href="{{ blog_root | append: '/about/' | relative_url }}">About</a></li>
+<li class="nav-link"><a href="{{ blog_root | append: '/portfolio/' | relative_url }}">Portfolio</a></li>
+<li class="nav-link"><a href="{{ blog_root | append: '/posts/' | relative_url }}">Posts</a></li>
+<li class="nav-link language-link">
+  {% if page.lang == 'en' %}
+    <a href="{{ ko_url | default: '/' | relative_url | escape }}" hreflang="ko" lang="ko">한국어</a>
+  {% else %}
+    <a href="{{ en_url | default: '/en/' | relative_url | escape }}" hreflang="en" lang="en">English</a>
+  {% endif %}
+</li>

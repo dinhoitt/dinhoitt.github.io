@@ -1,0 +1,15 @@
+{% if page.lang == 'en' %}
+  {% assign articles = site.english | sort: 'translation_key' | reverse %}
+{% else %}
+  {% assign articles = site.categories[include.category] %}
+{% endif %}
+<ul class="posts-list">
+  {% for post in articles %}
+    {% if post.categories contains include.category %}
+      <li>
+        <strong><a class="post-link" href="{{ post.url | relative_url | escape }}">{{ post.title | escape }}</a></strong>
+        <span class="post-date">- {{ post.date | date_to_long_string }}</span>
+      </li>
+    {% endif %}
+  {% endfor %}
+</ul>

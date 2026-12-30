@@ -1,0 +1,82 @@
+---
+layout: default
+---
+{% assign lang = page.lang | default: site.lang %}
+{% assign bio = site.data.portfolio[lang] %}
+<main class="research">
+  <header class="research-cover">
+    <div class="research-inner">
+      <img class="lab-logo" src="/assets/research/snu-bilab.png" alt="Seoul National University, Biomedical Intelligence Lab" width="394" height="111">
+      <p class="research-label">Research Portfolio</p>
+      <h1>{{ bio.name }}{% if lang == 'ko' %} <small>Taesoo Park</small>{% endif %}</h1>
+      <p class="research-intro">{{ bio.intro }}</p>
+      <p class="research-role">{{ bio.snu }}<br>{{ bio.kw }}</p>
+      <a class="research-email" href="mailto:taesoo0707@kw.ac.kr">taesoo0707@kw.ac.kr</a>
+    </div>
+  </header>
+  <div class="research-inner">
+    <nav class="research-nav" aria-label="{{ bio.contents }}">
+      <a href="#publications">01 &nbsp; {{ bio.papers }}</a>
+      <a href="#tinnitus">02 &nbsp; {{ bio.audio.short }}</a>
+      <a href="#emg">03 &nbsp; {{ bio.emg.short }}</a>
+    </nav>
+    <section id="publications">
+      <h2><span>01</span> {{ bio.papers }}</h2>
+      <ol class="publications">
+        {% for paper in site.data.publications %}
+          {% assign name = paper.title %}
+          {% assign venue = paper.venue %}
+          {% if lang == 'en' %}
+            {% assign name = paper.english_title | default: paper.title %}
+            {% assign venue = paper.english_venue | default: paper.venue %}
+          {% endif %}
+          <li>
+            <div>{{ venue }}{% if paper.status %}<small>{{ paper.status[lang] }}</small>{% endif %}</div>
+            <p>{{ name }}{% if paper.url %} <a href="{{ paper.url }}">{{ paper.link }} ↗</a>{% endif %}</p>
+          </li>
+        {% endfor %}
+        <li>
+          <div>{{ bio.patent }}<small>2024.07.16</small></div>
+          <p>{{ bio.invention }}<br><small>KR 10-2024-0093918</small></p>
+        </li>
+      </ol>
+    </section>
+    <section id="tinnitus">
+      <h2><span>02</span> {{ bio.audio.title }}</h2>
+      <p class="research-institution">{{ bio.audio.partner }}</p>
+      <div class="research-project">
+        <div>
+          <p>{{ bio.audio.question }}</p>
+          <p>{{ bio.audio.work }}</p>
+          <p>{{ bio.audio.signal }}</p>
+        </div>
+        <figure>
+          <div class="research-screens">
+            <img loading="lazy" src="/assets/research/sound-library.png" alt="{{ bio.audio.library }}">
+            <img loading="lazy" src="/assets/research/sound-prompt.png" alt="{{ bio.audio.prompt }}">
+          </div>
+          <figcaption>{{ bio.audio.screens }}</figcaption>
+        </figure>
+      </div>
+      <div class="research-plots">
+        {% for plot in bio.audio.plots %}
+          <figure>
+            <a href="/assets/research/{{ plot.file }}.png"><img loading="lazy" src="/assets/research/{{ plot.file }}.png" alt="{{ plot.caption }}"></a>
+            <figcaption>{{ plot.caption }}</figcaption>
+          </figure>
+        {% endfor %}
+      </div>
+    </section>
+    <section id="emg">
+      <h2><span>03</span> {{ bio.emg.title }}</h2>
+      <p class="research-institution">{{ bio.emg.partner }}</p>
+      <p>{{ bio.emg.question }}</p>
+      <p>{{ bio.emg.work }}</p>
+      <figure class="research-model">
+        <a href="/assets/research/emg-lstm.png"><img loading="lazy" src="/assets/research/emg-lstm.png" alt="{{ bio.emg.caption }}"></a>
+        <figcaption>{{ bio.emg.caption }}</figcaption>
+      </figure>
+      <p>{{ bio.emg.clinical }}</p>
+    </section>
+  </div>
+</main>
