@@ -67,11 +67,16 @@ def sitemap(path):
     return urls
 
 
-assert f"Sitemap: {host}/sitemap.xml" in (root / "robots.txt").read_text()
+robots = (root / "robots.txt").read_text().splitlines()
+for name in ("sitemap", "sitemap-ko", "sitemap-en"):
+    assert f"Sitemap: {host}/{name}.xml" in robots
 assert set(sitemap("sitemap.xml")) == {f"{host}/sitemap-{lang}.xml" for lang in ("ko", "en")}
 pages = {}
 for lang in ("ko", "en"):
     urls = sitemap(f"sitemap-{lang}.xml")
+    dates = [n.text[:10] for n in ET.parse(root / f"sitemap-{lang}.xml").findall(".//{*}lastmod")]
+    index = {n.findtext("{*}loc"): n.findtext("{*}lastmod") for n in ET.parse(root / "sitemap.xml").getroot()}
+    assert index[f"{host}/sitemap-{lang}.xml"] == max(dates)
     for url in urls:
         assert url.startswith(host + "/") and " " not in url, url
         assert url.startswith(host + "/en/") == (lang == "en"), url
