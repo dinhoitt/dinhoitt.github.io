@@ -4,3 +4,5 @@ layout: null
 User-agent: *
 Allow: /
 Sitemap: {{ '/sitemap.xml' | absolute_url }}
+Sitemap: {{ '/sitemap-ko.xml' | absolute_url }}
+Sitemap: {{ '/sitemap-en.xml' | absolute_url }}

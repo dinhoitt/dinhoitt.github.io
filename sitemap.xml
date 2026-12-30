@@ -3,6 +3,29 @@ layout: null
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap><loc>{{ '/sitemap-ko.xml' | absolute_url | xml_escape }}</loc></sitemap>
-  <sitemap><loc>{{ '/sitemap-en.xml' | absolute_url | xml_escape }}</loc></sitemap>
+  {%- assign languages = 'ko,en' | split: ',' -%}
+  {%- for language in languages -%}
+    {%- assign latest = 0 -%}
+    {%- if language == 'en' -%}
+      {%- assign entries = site.english | concat: site.html_pages -%}
+    {%- else -%}
+      {%- assign entries = site.posts | concat: site.html_pages -%}
+    {%- endif -%}
+    {%- for entry in entries -%}
+      {%- assign locale = entry.lang | default: site.lang -%}
+      {%- if locale == language and entry.sitemap != false -%}
+        {%- assign modified = entry.last_modified_at | default: entry.date -%}
+        {%- if modified -%}
+          {%- assign stamp = modified | date: '%s' | plus: 0 -%}
+          {%- if stamp > latest -%}{%- assign latest = stamp -%}{%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor %}
+  <sitemap>
+    <loc>{{ '/sitemap-' | append: language | append: '.xml' | absolute_url | xml_escape }}</loc>
+    {%- if latest > 0 %}
+    <lastmod>{{ latest | date: '%Y-%m-%d' }}</lastmod>
+    {%- endif %}
+  </sitemap>
+  {%- endfor %}
 </sitemapindex>

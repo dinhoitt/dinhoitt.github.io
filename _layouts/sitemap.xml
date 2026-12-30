@@ -9,16 +9,19 @@
     {%- unless article.sitemap == false %}
   <url>
     <loc>{{ article.url | absolute_url | xml_escape }}</loc>
-    {%- if article.last_modified_at or page.lang == 'ko' %}
     <lastmod>{{ article.last_modified_at | default: article.date | date_to_xmlschema }}</lastmod>
-    {%- endif %}
   </url>
     {%- endunless -%}
   {%- endfor -%}
   {%- for entry in site.html_pages -%}
     {%- assign language = entry.lang | default: site.lang -%}
     {%- if language == page.lang and entry.layout and entry.sitemap != false %}
-  <url><loc>{{ entry.url | replace: 'index.html', '' | absolute_url | xml_escape }}</loc></url>
+  <url>
+    <loc>{{ entry.url | replace: 'index.html', '' | absolute_url | xml_escape }}</loc>
+    {%- if entry.last_modified_at %}
+    <lastmod>{{ entry.last_modified_at | date_to_xmlschema }}</lastmod>
+    {%- endif %}
+  </url>
     {%- endif -%}
   {%- endfor %}
 </urlset>
